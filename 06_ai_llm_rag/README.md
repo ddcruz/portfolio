@@ -68,6 +68,14 @@ This module now includes a real vector database implementation using FAISS and L
 
 ### Run One RAG Query
 ```bash
+# Option 1: Using local embeddings (no OpenAI quota needed, for testing)
+python pipeline/faiss_openai_rag.py \
+	--docs docs \
+	--query "What is required for privileged access?" \
+	--top-k 5 \
+	--use-local
+
+# Option 2: Using OpenAI API (requires valid OPENAI_API_KEY and billing)
 python pipeline/faiss_openai_rag.py \
 	--docs docs \
 	--query "When do expense approvals require manager sign-off?" \
@@ -76,6 +84,14 @@ python pipeline/faiss_openai_rag.py \
 
 ### Run Automated Evaluator From CSV
 ```bash
+# Option 1: Using local embeddings (no OpenAI quota needed, for testing)
+python evaluation/evaluate_rag_csv.py \
+	--docs docs \
+	--csv evaluation/sample_eval.csv \
+	--top-k 5 \
+	--use-local
+
+# Option 2: Using OpenAI API (requires valid OPENAI_API_KEY and billing)
 python evaluation/evaluate_rag_csv.py \
 	--docs docs \
 	--csv evaluation/sample_eval.csv \
@@ -86,6 +102,15 @@ Evaluator outputs:
 - Groundedness (token overlap proxy between answer and retrieved context)
 - Citation precision (citations that match retrieved chunks)
 - Citation recall (citations that match expected sources from CSV)
+
+## Troubleshooting
+
+### OpenAI API Quota Error
+If you see `insufficient_quota` error:
+1. Check your OpenAI account at https://platform.openai.com/account/billing/overview
+2. Ensure you have a valid payment method set (free trial credits may have expired)
+3. Check your usage and plan at https://platform.openai.com/account/billing/limits
+4. **Temporary fix**: Use `--use-local` flag to test with local embeddings (no API calls needed)
 
 ## Prompt And Context Strategy
 - Keep a strict system instruction that disallows unsupported claims.
