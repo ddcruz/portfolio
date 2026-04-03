@@ -1,0 +1,13 @@
+{
+  "include": [
+    "src",
+    "tests",
+    "run_local.py",
+    "notebooks"
+  ],
+  "extraPaths": [
+    "src"
+  ],
+  "venvPath": ".",
+  "venv": ".venv"
+}

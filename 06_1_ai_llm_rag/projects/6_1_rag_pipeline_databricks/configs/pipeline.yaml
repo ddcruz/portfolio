@@ -1,0 +1,9 @@
+project_name: rag_pipeline_databricks
+embedding_model: text-embedding-3-small
+chat_model: gpt-4o-mini
+chunk_size: 700
+chunk_overlap: 100
+top_k: 4
+source_data_path: data/sample_documents.jsonl
+faiss_index_path: data/faiss_index
+mlflow_experiment: ./mlruns/rag_pipeline_databricks

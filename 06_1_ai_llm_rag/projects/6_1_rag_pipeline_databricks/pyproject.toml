@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-pipeline-databricks"
+version = "0.1.0"
+description = "Databricks-first RAG pipeline using LangChain, FAISS, Delta Lake, and MLflow"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "langchain>=0.3.0",
+  "langchain-openai>=0.3.0",
+  "langchain-community>=0.3.0",
+  "faiss-cpu>=1.8.0",
+  "pydantic>=2.8.0",
+  "PyYAML>=6.0.2",
+  "mlflow>=2.16.0",
+  "pandas>=2.2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
